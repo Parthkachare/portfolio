@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parth Kachare Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f4f4f9;
+      color: #1f2937;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 5rem;
+      flex-wrap: wrap;
+    }
+
+    .text {
+      max-width: 650px;
+    }
+
+    .text h1 {
+      font-size: 4.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #4f46e5;
+    }
+
+    .transparent-text {
+      font-size: 4.8rem;
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px #6366f1;
+    }
+
+    .info-cards {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: #1f2937;
+    }
+
+    .cta-wrapper {
+      margin-top: 2.2rem;
+    }
+
+    .cta-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-modern {
+      padding: 1rem 1.6rem;
+      background: linear-gradient(to right, #3b82f6, #6366f1);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .image-side img.hero-img {
+      max-width: 520px;
+      height: auto;
+    }
+
+    .glass-card {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      color: #1e3a8a;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .image-side {
+        margin-top: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="text" data-aos="fade-up">
+      <h1>Parth Kachare</h1>
+      <h1>
+        <span class="transparent-text">UI/UX Designer</span><br>
+        <span class="transparent-text">& Frontend Developer</span>
+      </h1>
+      <div class="info-cards">
+        <div class="card">📍 Pune, India</div>
+        <div class="card">🎓 CSE Student</div>
+        <div class="card">🎨 UI/UX Enthusiast</div>
+      </div>
+      <div class="cta-wrapper">
+        <p class="cta-title">What do you need?</p>
+        <div class="cta-buttons">
+          <a href="uiux.html" class="btn-modern">UI/UX Designer</a>
+          <a href="frontend.html" class="btn-modern">Frontend Developer</a>
+        </div>
+      </div>
+    </div>
+    <div class="image-side" data-aos="fade-left">
+      <img src="assets/parth-no-bg.png" alt="Parth" class="hero-img" />
+    </div>
+  </div>
+
+  <div class="glass-card" data-aos="fade-up">✨ Available for freelance work</div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+<div class="glass-card">
+  ✨ Available for freelance work
+</div>
+
+</html>

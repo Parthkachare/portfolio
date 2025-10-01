@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UI/UX Projects – Parth Kachare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f9fafb;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #1f2937;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 4rem 2rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: #4f46e5;
+    }
+
+    .filters {
+      margin-bottom: 2rem;
+    }
+
+    .filters button {
+      background: #e0e7ff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      margin-right: 0.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filters button.active {
+      background: #6366f1;
+      color: white;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: 0.3s ease;
+    }
+
+    .project-card .content {
+      padding: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      margin: 0.5rem 0;
+      color: #111827;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal.show {
+      display: block;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 5% auto;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 700px;
+      transform: scale(0.95);
+      transition: transform 0.4s ease;
+    }
+
+    .modal.show .modal-content {
+      transform: scale(1);
+    }
+
+    .close {
+      float: right;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .nav-links a { margin-left: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><strong>Parth</strong></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="frontend.html">Frontend</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>UI/UX Projects</h1>
+
+    <div class="filters">
+      <button class="active" onclick="filterProjects('all')">All</button>
+      <button onclick="filterProjects('mobile')">Mobile</button>
+      <button onclick="filterProjects('web')">Web</button>
+      <button onclick="filterProjects('dashboard')">Dashboards</button>
+    </div>
+
+    <div class="projects-grid" id="projectsContainer">
+      <div class="project-card" data-type="mobile" onclick="openModal('assets/project1.png', 'Mobile App Redesign', 'Modern and minimal UI for a mobile productivity app.')">
+        <img src="assets/project1.png" alt="Project 1">
+        <div class="content">
+          <h3>Mobile App Redesign</h3>
+          <p>Modern and minimal UI for a mobile productivity app.</p>
+        </div>
+      </div>
+      <div class="project-card" data-type="web" onclick="openModal('assets/project2.png', 'Landing Page UI', 'High-conversion landing page design for a SaaS.')">
+        <img src="assets/project2.png" alt="Project 2">
+        <div class="content">
+          <h3>Landing Page UI</h3>
+          <p>High-conversion landing page design for a SaaS.</p>
+        </div>
+      </div>
+      <div class="project-card" data-type="dashboard" onclick="openModal('assets/project3.png', 'Analytics Dashboard', 'A clean admin dashboard interface for analytics.')">
+        <img src="assets/project3.png" alt="Project 3">
+        <div class="content">
+          <h3>Analytics Dashboard</h3>
+          <p>A clean admin dashboard interface for analytics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalImg" src="" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    function filterProjects(type) {
+      const buttons = document.querySelectorAll('.filters button');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        if (type === 'all' || card.dataset.type === type) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openModal(img, title, desc) {
+      document.getElementById('modalImg').src = img;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('show');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('show');
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 400);
+    }
+  </script>
+</body>
+</html>

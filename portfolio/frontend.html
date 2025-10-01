@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frontend Projects – Parth Kachare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f9fafb;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #1f2937;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 4rem 2rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: #10b981;
+    }
+
+    .filters {
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filters button {
+      background: #d1fae5;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filters button.active {
+      background: #10b981;
+      color: white;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: auto;
+      max-height: 200px;
+      object-fit: cover;
+      transition: 0.3s ease;
+    }
+
+    .project-card .content {
+      padding: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      margin: 0.5rem 0;
+      color: #111827;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal.show {
+      display: block;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 5% auto;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 90%;
+      width: 600px;
+      transform: scale(0.95);
+      transition: transform 0.4s ease;
+    }
+
+    .modal.show .modal-content {
+      transform: scale(1);
+    }
+
+    .close {
+      float: right;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .nav-links a { margin-left: 1rem; display: block; margin-top: 0.5rem; }
+      .container { padding: 2rem 1rem; }
+      .project-card img { max-height: 160px; }
+      .modal-content { padding: 1rem; width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><strong>Parth</strong></div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="uiux.html">UIUX</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html" style="background:#10b981; color:white; padding:6px 12px; border-radius:8px; font-weight:600;">About</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 data-aos="fade-up">Frontend Projects</h1>
+
+    <div class="filters" data-aos="fade-up" data-aos-delay="100">
+      <button class="active" onclick="filterProjects('all')">All</button>
+      <button onclick="filterProjects('react')">React</button>
+      <button onclick="filterProjects('htmlcss')">HTML/CSS</button>
+      <button onclick="filterProjects('javascript')">JavaScript</button>
+    </div>
+
+    <div class="projects-grid" id="projectsContainer">
+      <div class="project-card" data-aos="zoom-in" data-type="react" onclick="openModal('assets/frontend1.png', 'React Portfolio', 'A single-page application portfolio built using React and GSAP.')">
+        <img src="assets/frontend1.png" alt="React Portfolio">
+        <div class="content">
+          <h3>React Portfolio</h3>
+          <p>A single-page application portfolio built using React and GSAP.</p>
+        </div>
+      </div>
+      <div class="project-card" data-aos="zoom-in" data-type="htmlcss" onclick="openModal('assets/frontend2.png', 'Marketing Page', 'Responsive marketing landing page built with HTML5 and CSS3.')">
+        <img src="assets/frontend2.png" alt="Marketing Page">
+        <div class="content">
+          <h3>Marketing Page</h3>
+          <p>Responsive marketing landing page built with HTML5 and CSS3.</p>
+        </div>
+      </div>
+      <div class="project-card" data-aos="zoom-in" data-type="javascript" onclick="openModal('assets/frontend3.png', 'JS Interactions', 'Interactive UI components using vanilla JavaScript.')">
+        <img src="assets/frontend3.png" alt="JS Interactions">
+        <div class="content">
+          <h3>JS Interactions</h3>
+          <p>Interactive UI components using vanilla JavaScript.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalImg" src="" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800 });
+
+    function filterProjects(type) {
+      const buttons = document.querySelectorAll('.filters button');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        if (type === 'all' || card.dataset.type === type) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openModal(img, title, desc) {
+      document.getElementById('modalImg').src = img;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('show');
+      modal.style.display = 'block';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('show');
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 400);
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
